@@ -9,11 +9,6 @@
             "title": "HelloNhanPham",
             "description": "123456",
             "completed": false
-        },
-        {
-            "title": "Nhan1",
-            "description": "Hello",
-            "completed": false
         }
     ]
 }
