@@ -23,3 +23,7 @@ class TaskList:
                     self.add_task(task)
         except Exception as e:
             print(f"Error loading tasks from file: {e}")
+
+    def display_tasks(self):
+        for task in self.tasks:
+            task.display()

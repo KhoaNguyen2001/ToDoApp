@@ -6,3 +6,6 @@ class Task:
 
     def mark_completed(self):
         self.completed = True
+
+    def display(self):
+        print(f"Title: {self.title} - Description: {self.description} - Completed: {self.completed}")
