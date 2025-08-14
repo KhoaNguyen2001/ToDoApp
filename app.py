@@ -1,6 +1,7 @@
 from classes import Task, TaskList
 from config import Setting
 import time
+from utils import IOHandler
 
 def displayTasks(task_list):
     task_list.display_tasks()
@@ -12,14 +13,14 @@ def addTask(task_list):
     )
     task_list.add_task(task)
     task_list.save_to_file(Setting.STORAGE_FILE)
-    print("Task added successfully.")
+    IOHandler.printSuccess("Task added successfully.")
 
 def removeTask(task_list):
     task_list.display_tasks()
     task_index = int(input("Enter the task number to remove: ")) - 1
     task_list.remove_task(task_index)
     task_list.save_to_file(Setting.STORAGE_FILE)
-    print("Task removed successfully.")
+    IOHandler.printSuccess("Task removed successfully.")
 
 if __name__ == "__main__":
     task_list = TaskList()
@@ -35,9 +36,9 @@ if __name__ == "__main__":
         elif choice == "3":
             removeTask(task_list=task_list)
         elif choice == "4":
-            print("Exiting...")
+            IOHandler.printWarning("Exiting...")
             time.sleep(0.5)
-            print("Exited successfully!")
+            IOHandler.printSuccess("Exited successfully!")
             break
 
-    print("Thank you for using the ToDo App!")
+    IOHandler.printSuccess("Thank you for using the ToDo App!")

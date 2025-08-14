@@ -1,5 +1,6 @@
 from utils.Helper import Helper
 from .Task import Task
+from utils import IOHandler
 
 class TaskList:
     def __init__(self):
@@ -22,7 +23,7 @@ class TaskList:
                     task = Task(title=item['title'], description=item['description'], completed=item.get('completed', False))
                     self.add_task(task)
         except Exception as e:
-            print(f"Error loading tasks from file: {e}")
+            IOHandler.printError(f"Error loading tasks from file: {e}")
 
     def display_tasks(self):
         for task in self.tasks:
@@ -33,11 +34,11 @@ class TaskList:
             data = {'tasks': [task.to_dict() for task in self.tasks]}
             Helper.saveJsonFile(filepath, data)
         except Exception as e:
-            print(f"Error saving tasks to file: {e}")
+            IOHandler.printError(f"Error saving tasks to file: {e}")
 
     def remove_task(self, index: int) -> None:
         try:
             if 0 <= index < len(self.tasks):
                 del self.tasks[index]
         except Exception as e:
-            print(f"Error removing task: {e}")
+            IOHandler.printError(f"Error removing task: {e}")
