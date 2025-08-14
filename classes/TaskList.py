@@ -27,3 +27,10 @@ class TaskList:
     def display_tasks(self):
         for task in self.tasks:
             task.display()
+    
+    def save_to_file(self, filepath: str) -> None:
+        try:
+            data = {'tasks': [task.to_dict() for task in self.tasks]}
+            Helper.saveJsonFile(filepath, data)
+        except Exception as e:
+            print(f"Error saving tasks to file: {e}")

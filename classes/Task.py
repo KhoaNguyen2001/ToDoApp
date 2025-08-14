@@ -9,3 +9,10 @@ class Task:
 
     def display(self):
         print(f"Title: {self.title} - Description: {self.description} - Completed: {self.completed}")
+
+    def to_dict(self):
+        return {
+            'title': self.title,
+            'description': self.description,
+            'completed': self.completed
+        }
