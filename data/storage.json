@@ -1,0 +1,9 @@
+{
+  "tasks": [
+    {
+      "title": "Sample Task",
+      "description": "This is a sample task.",
+      "completed": false
+    }
+  ]
+}
