@@ -1,0 +1,25 @@
+from utils.Helper import Helper
+from .Task import Task
+
+class TaskList:
+    def __init__(self):
+        self.tasks = []
+
+    def add_task(self, task):
+        self.tasks.append(task)
+
+    def remove_task(self, task):
+        self.tasks.remove(task)
+
+    def get_tasks(self):
+        return self.tasks
+
+    def load_from_file(self, filepath: str) -> None:
+        try:
+            data = Helper.loadJsonFile(filepath).get('tasks', [])
+            if data:
+                for item in data:
+                    task = Task(title=item['title'], description=item['description'], completed=item.get('completed', False))
+                    self.add_task(task)
+        except Exception as e:
+            print(f"Error loading tasks from file: {e}")
