@@ -1,4 +1,10 @@
+# File: enums/Color.py
+
 class Color:
+    """
+    This class defines color codes for terminal text formatting.
+    """
+    
     RESET = "\033[0m"
     RED = "\033[31m"
     GREEN = "\033[32m"
