@@ -34,3 +34,10 @@ class TaskList:
             Helper.saveJsonFile(filepath, data)
         except Exception as e:
             print(f"Error saving tasks to file: {e}")
+
+    def remove_task(self, index: int) -> None:
+        try:
+            if 0 <= index < len(self.tasks):
+                del self.tasks[index]
+        except Exception as e:
+            print(f"Error removing task: {e}")
